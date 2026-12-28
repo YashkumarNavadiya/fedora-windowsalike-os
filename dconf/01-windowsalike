@@ -1,0 +1,15 @@
+[org/gnome/desktop/wm/preferences]
+button-layout='appmenu:minimize,maximize,close'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+monospace-font-name='JetBrains Mono 11'
+enable-hot-corners=false
+
+[org/gnome/shell]
+enabled-extensions=['appindicatorsupport@rgcjonas.gmail.com','dash-to-panel@jderose9.github.com','arcmenu@arcmenu.com','blur-my-shell@aunetx','clipboard-history@alexsaveau.dev']
+
+[org/gnome/shell/extensions/clipboard-history]
+toggle-menu=['<Super>v']
+history-size=100
+enable-typeahead-search=true

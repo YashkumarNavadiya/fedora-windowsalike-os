@@ -1,0 +1,41 @@
+name: Build & Release Live ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      fedora_ver:
+        description: "Fedora release version"
+        required: true
+        default: "41"
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build Fedora Windows-Alike Live ISO in Fedora container
+        run: |
+          VER="${{ github.event.inputs.fedora_ver || '41' }}"
+          mkdir -p out
+          docker run --rm --privileged \
+            -v "$PWD:/work" -w /work \
+            "fedora:${VER}" \
+            bash -c "dnf install -y livecd-tools pykickstart && FEDORA_VER=${VER} ./scripts/build_iso.sh"
+      - name: Create GitHub Release with ISO & SHA256
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name != 'main' && github.ref_name || (github.event.inputs.tag || 'v0.1.0') }}
+          files: |
+            out/*.iso
+            out/*.sha256
+          generate_release_notes: true

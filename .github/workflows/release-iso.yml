@@ -31,11 +31,20 @@ jobs:
             -v "$PWD:/work" -w /work \
             "fedora:${VER}" \
             bash -c "dnf install -y livecd-tools pykickstart && FEDORA_VER=${VER} ./scripts/build_iso.sh"
+      - name: Prepare release assets (<2 GiB GitHub limit)
+        run: |
+          cd out
+          ISO=$(ls *.iso | head -n 1)
+          SIZE=$(stat -c%s "$ISO")
+          if [ "$SIZE" -ge 2147483648 ]; then
+            echo "ISO is ${SIZE} bytes (>= 2 GiB GitHub asset limit); splitting into 1800M parts..."
+            split -b 1800M -d --suffix-length=2 "$ISO" "${ISO}.part"
+            rm -f "$ISO"
+          fi
       - name: Create GitHub Release with ISO & SHA256
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name != 'main' && github.ref_name || (github.event.inputs.tag || 'v0.1.0') }}
           files: |
-            out/*.iso
-            out/*.sha256
+            out/*
           generate_release_notes: true

@@ -50,7 +50,10 @@ A **beginner-friendly, Windows-familiar Fedora Workstation Live ISO** built for 
 
 ## Download & Install (For End Users)
 
-1. Download the latest `.iso` and `.sha256` from **[GitHub Releases](https://github.com/YashkumarNavadiya/fedora-windowsalike-os/releases)**.
+1. Download the latest `.iso` (or `.iso.part00`, `.iso.part01` parts if >2 GB) and `.sha256` from **[GitHub Releases](https://github.com/YashkumarNavadiya/fedora-windowsalike-os/releases)**.
+   - If split into `.part*` files, reassemble before flashing:
+     - **Linux / macOS:** `cat Fedora-WindowsAlike-OS-41-x86_64.iso.part* > Fedora-WindowsAlike-OS-41-x86_64.iso`
+     - **Windows (PowerShell):** `cmd /c copy /b Fedora-WindowsAlike-OS-41-x86_64.iso.part* Fedora-WindowsAlike-OS-41-x86_64.iso`
 2. Verify the checksum, then flash to an 8 GB+ USB drive using **Rufus** (Windows), **balenaEtcher**, or **Ventoy**.
 3. Boot from USB to try the full **Live Desktop**, or click **Install to Hard Drive** to install permanently.
 

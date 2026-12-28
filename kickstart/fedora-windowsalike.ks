@@ -3,7 +3,7 @@ lang en_US.UTF-8
 keyboard us
 timezone America/New_York --utc
 selinux --enforcing
-firewall --enabled --service=mdns
+firewall --enabled --service=mdns --service=kdeconnect
 services --enabled=NetworkManager,ModemManager,bluetooth,cups
 network --bootproto=dhcp --device=link --activate
 rootpw --lock
@@ -25,6 +25,7 @@ gnome-system-monitor
 gnome-shell-extension-appindicator
 gnome-shell-extension-blur-my-shell
 gnome-shell-extension-dash-to-dock
+gnome-shell-extension-gsconnect
 jetbrains-mono-fonts
 kitty
 fastfetch
@@ -71,7 +72,7 @@ enable-hot-corners=false
 clock-show-weekday=true
 
 [org/gnome/shell]
-enabled-extensions=['appindicatorsupport@rgcjonas.gmail.com','blur-my-shell@aunetx','dash-to-dock@micxgx.gmail.com','clipboard-history@alexsaveau.dev']
+enabled-extensions=['appindicatorsupport@rgcjonas.gmail.com','blur-my-shell@aunetx','dash-to-dock@micxgx.gmail.com','clipboard-history@alexsaveau.dev','gsconnect@andyholmes.github.io']
 
 [org/gnome/shell/extensions/clipboard-history]
 toggle-menu=['<Super>v']

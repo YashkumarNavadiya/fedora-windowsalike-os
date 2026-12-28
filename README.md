@@ -22,6 +22,7 @@ A **beginner-friendly, Windows-familiar Fedora Workstation Live ISO** built for 
 | **Modern App Store** | **Unfiltered Flathub** enabled out of the box in GNOME Software |
 | **Modern Terminal** | **Kitty & Ptyxis** with `JetBrains Mono`, 92% opacity + blur, and `fastfetch` |
 | **Visual Polish** | `blur-my-shell` panel/overview blur + dark mode |
+| **Phone Sync (Android & iPhone)** | **GSConnect (KDE Connect)** pre-installed + firewall ports `1714-1764` open out of the box |
 | **Media & Drivers** | Full Fedora Workstation hardware support + live USB Anaconda GUI installer |
 
 ---

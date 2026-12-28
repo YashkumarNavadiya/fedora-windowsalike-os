@@ -15,8 +15,13 @@ if ! command -v livecd-creator >/dev/null 2>&1; then
   exit 1
 fi
 
+SUDO=""
+if [ "$(id -u)" -ne 0 ]; then
+  SUDO="sudo"
+fi
+
 echo "Building $ISO_NAME from $KS_FILE..."
-sudo livecd-creator \
+$SUDO livecd-creator \
   --verbose \
   --config="$KS_FILE" \
   --fslabel="Fedora-WinAlike-${FEDORA_VER}" \
